@@ -1,0 +1,23 @@
+dataset:
+
+  name: BTXRD
+
+  image_size: 512
+
+  batch_size: 8
+
+  train_split: 0.70
+
+  val_split: 0.15
+
+  test_split: 0.15
+
+  num_workers: 4
+
+paths:
+
+  dataset_root: datasets
+
+  btxrd: datasets/btxrd
+
+  mri: datasets/mri

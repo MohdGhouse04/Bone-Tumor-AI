@@ -1,0 +1,17 @@
+model:
+
+  name: AttentionUNet
+
+  input_channels: 3
+
+  output_channels: 1
+
+loss:
+
+  dice_weight: 0.5
+
+  bce_weight: 0.5
+
+threshold:
+
+  segmentation_threshold: 0.25
