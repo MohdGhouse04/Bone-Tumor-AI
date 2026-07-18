@@ -10,7 +10,7 @@ import torch
 
 from utils.paths import PROJECT_ROOT
 
-from datasets.loaders.dataloader import (
+from bone_datasets.loaders.dataloader import (
     SegmentationDataLoader,
 )
 

@@ -10,15 +10,15 @@ Author  : Mahesh Kumar
 import json
 from pathlib import Path
 
-from datasets.parsers.base_parser import BaseParser
+from bone_datasets.parsers.base_parser import BaseParser
 
-from datasets.core.metadata import (
+from bone_datasets.core.metadata import (
     AnnotationObject,
     ImageMetadata,
     DatasetMetadata,
 )
 
-from datasets.core.exceptions import (
+from bone_datasets.core.exceptions import (
     DirectoryNotFoundError,
     InvalidAnnotationError,
 )

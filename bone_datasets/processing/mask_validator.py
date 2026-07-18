@@ -16,7 +16,7 @@ import numpy as np
 from tqdm import tqdm
 
 from utils.paths import PROJECT_ROOT
-from datasets.parsers.btxrd_parser import BTXRDParser
+from bone_datasets.parsers.btxrd_parser import BTXRDParser
 
 
 class MaskValidator:

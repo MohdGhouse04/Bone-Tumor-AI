@@ -10,14 +10,14 @@ Author  : Mahesh Kumar
 from pathlib import Path
 import zipfile
 
-from datasets.core.file_manager import FileManager
+from bone_datasets.core.file_manager import FileManager
 
-from datasets.core.exceptions import (
+from bone_datasets.core.exceptions import (
     ArchiveNotFoundError,
     ArchiveExtractionError,
 )
 
-from datasets.core.constants import (
+from bone_datasets.core.constants import (
     SUPPORTED_ARCHIVE_EXTENSIONS,
     EXTRACTED_FOLDER,
 )

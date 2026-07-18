@@ -11,11 +11,11 @@ from pathlib import Path
 
 from utils.paths import PROJECT_ROOT
 
-from datasets.core.constants import (
+from bone_datasets.core.constants import (
     SUPPORTED_IMAGE_EXTENSIONS,
 )
 
-from datasets.core.exceptions import (
+from bone_datasets.core.exceptions import (
     DirectoryNotFoundError,
 )
 

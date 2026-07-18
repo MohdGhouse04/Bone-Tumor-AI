@@ -12,7 +12,7 @@ from typing import Tuple
 
 from torch.utils.data import DataLoader
 
-from datasets.loaders.segmentation_dataset import (
+from bone_datasets.loaders.segmentation_dataset import (
     SegmentationDataset,
 )
 

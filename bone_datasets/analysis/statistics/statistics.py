@@ -9,21 +9,21 @@ Author  : Mahesh Kumar
 
 from utils.paths import PROJECT_ROOT
 
-from datasets.parsers.btxrd_parser import BTXRDParser
+from bone_datasets.parsers.btxrd_parser import BTXRDParser
 
-from datasets.analysis.statistics.dataset_statistics import (
+from bone_datasets.analysis.statistics.dataset_statistics import (
     DatasetStatistics,
 )
 
-from datasets.analysis.statistics.image_statistics import (
+from bone_datasets.analysis.statistics.image_statistics import (
     ImageStatistics,
 )
 
-from datasets.analysis.statistics.annotation_statistics import (
+from bone_datasets.analysis.statistics.annotation_statistics import (
     AnnotationStatistics,
 )
 
-from datasets.analysis.statistics.polygon_statistics import (
+from bone_datasets.analysis.statistics.polygon_statistics import (
     PolygonStatistics,
 )
 

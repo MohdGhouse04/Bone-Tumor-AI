@@ -9,7 +9,7 @@ Author  : Mahesh Kumar
 
 from collections import Counter
 
-from datasets.core.metadata import DatasetMetadata
+from bone_datasets.core.metadata import DatasetMetadata
 
 
 class AnnotationStatistics:
@@ -204,7 +204,7 @@ if __name__ == "__main__":
 
     from utils.paths import PROJECT_ROOT
 
-    from datasets.parsers.btxrd_parser import BTXRDParser
+    from bone_datasets.parsers.btxrd_parser import BTXRDParser
 
     dataset_root = (
 

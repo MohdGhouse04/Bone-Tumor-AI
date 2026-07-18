@@ -11,7 +11,7 @@ import torch
 from utils.paths import PROJECT_ROOT
 from utils.device import get_device
 
-from datasets.loaders.dataloader import (
+from bone_datasets.loaders.dataloader import (
     SegmentationDataLoader,
 )
 
