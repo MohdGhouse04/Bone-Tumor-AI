@@ -1,37 +1,186 @@
 """
 =========================================================
 Project : BoneTumorAI
-File    : device.py
-Purpose : Automatic device detection
+File    : train_segmentation.py
+Purpose : Train Attention U-Net on BTXRD
 =========================================================
 """
 
 import torch
 
+from utils.paths import PROJECT_ROOT
+from utils.device import get_device
 
-def get_device():
+from datasets.loaders.dataloader import (
+    SegmentationDataLoader,
+)
 
-    if torch.cuda.is_available():
+from models.segmentation.attention_unet import (
+    AttentionUNet,
+)
 
-        device = torch.device("cuda")
+from losses.bce_dice_loss import (
+    BCEDiceLoss,
+)
 
-        print(f"Using CUDA GPU : {torch.cuda.get_device_name(0)}")
+from training.trainer import (
+    Trainer,
+)
 
-        return device
 
-    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+# =========================================================
+# Training Configuration
+# =========================================================
 
-        print("Using Apple Metal (MPS)")
+IMAGE_SIZE = (512, 512)
 
-        return torch.device("mps")
+BATCH_SIZE = 4
 
-    print("Using CPU")
+LEARNING_RATE = 1e-4
 
-    return torch.device("cpu")
+EPOCHS = 100
+
+NUM_WORKERS = 0
+
+PIN_MEMORY = False
+
+SHUFFLE = True
+
+
+def main():
+
+    # =====================================================
+    # Device
+    # =====================================================
+
+    device = get_device()
+
+    print()
+    print("=" * 70)
+    print("BoneTumorAI Segmentation Training")
+    print("=" * 70)
+    print()
+
+    print(f"Device : {device}")
+    print()
+
+    # =====================================================
+    # Dataset
+    # =====================================================
+
+    print("Creating DataLoaders...")
+    print()
+
+    loader_builder = SegmentationDataLoader(
+
+        dataset_root=(
+
+            PROJECT_ROOT
+
+            / "datasets"
+
+            / "processed"
+
+            / "btxrd"
+
+        ),
+
+        image_size=IMAGE_SIZE,
+
+        batch_size=BATCH_SIZE,
+
+        shuffle=SHUFFLE,
+
+        num_workers=NUM_WORKERS,
+
+        pin_memory=PIN_MEMORY,
+
+    )
+
+    train_loader, validation_loader, test_loader = (
+
+        loader_builder.create()
+
+    )
+
+    # =====================================================
+    # Model
+    # =====================================================
+
+    print("Creating Attention U-Net...")
+    print()
+
+    model = AttentionUNet()
+
+    # =====================================================
+    # Loss
+    # =====================================================
+
+    print("Creating BCE + Dice Loss...")
+    print()
+
+    criterion = BCEDiceLoss()
+
+    # =====================================================
+    # Optimizer
+    # =====================================================
+
+    print("Creating Adam Optimizer...")
+    print()
+
+    optimizer = torch.optim.Adam(
+
+        model.parameters(),
+
+        lr=LEARNING_RATE,
+
+    )
+
+    # =====================================================
+    # Trainer
+    # =====================================================
+
+    print("Creating Trainer...")
+    print()
+
+    trainer = Trainer(
+
+        model=model,
+
+        train_loader=train_loader,
+
+        validation_loader=validation_loader,
+
+        criterion=criterion,
+
+        optimizer=optimizer,
+
+        device=device,
+
+        checkpoint_directory=(
+
+            PROJECT_ROOT
+
+            / "checkpoints"
+
+        ),
+
+    )
+
+    # =====================================================
+    # Start Training
+    # =====================================================
+
+    print("Starting Training...")
+    print()
+
+    trainer.train(
+
+        epochs=EPOCHS,
+
+    )
 
 
 if __name__ == "__main__":
 
-    device = get_device()
-
-    print(device)
+    main()

@@ -1,24 +1,39 @@
+# ==========================
+# Deep Learning
+# ==========================
 torch
 torchvision
 torchaudio
 
+# ==========================
+# Scientific Computing
+# ==========================
 numpy
 pandas
-opencv-python
-Pillow
-
-matplotlib
-seaborn
-
-albumentations
 scikit-learn
 
+# ==========================
+# Computer Vision
+# ==========================
+opencv-python
+Pillow
+albumentations
+
+# ==========================
+# Visualization
+# ==========================
+matplotlib
+seaborn
+tensorboard
+
+# ==========================
+# Utilities
+# ==========================
 tqdm
 PyYAML
 
-tensorboard
-
+# ==========================
+# Notebook Support
+# ==========================
 jupyter
 notebook
-
-PyYAML

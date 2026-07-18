@@ -150,4 +150,4 @@ if __name__ == "__main__":
 
     print()
 
-    print("=" * 70)v
+    print("=" * 70)
